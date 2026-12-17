@@ -51,6 +51,8 @@ Fonts (Google Fonts):
 
 ## Lessons
 
+- Compact diagram labels rendered under 10px on 320 phones: they get a 360 step so every label is 11px+ on screen. The header now shares the content's side edges (it sat 70px / 25px from the window edge, the content 185px at 1920).
+
 - DM Sans must use `"opsz" 14` to match Figma; without it the decision statement wrapped to 3 lines instead of 4.
 - Hidden `<br>` glued "Every" and "Physical" together on mobile: keep a space before every `<br>`.
 - At 1440 the headlines wrapped into 4 lines with one-word lines: added a 1440 type step and let the diagrams shrink first.

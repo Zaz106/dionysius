@@ -332,7 +332,8 @@
   align-items: center;
   justify-content: space-between;
   height: 5.5rem;
-  padding: 0 1.5625rem 0 4.375rem;
+  /* Same side edges as .sectionInner, so the logo and the button line up with the content. */
+  padding: 0 calc((100% - 96.875rem) / 2);
   background: #040404;
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease-in-out;
 }
@@ -382,6 +383,12 @@
 
 .navToggle {
   display: none;
+}
+
+@media (max-width: 1600px) {
+  .siteHeader {
+    padding: 0 4rem;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -832,6 +839,14 @@
   font-size: 14px;
 }
 
+/* Small phones: the compact diagram is drawn at ~0.72x, so labels grow to stay 11px+ on screen. */
+@media (max-width: 360px) {
+  .flowSvgCompact .flowText {
+    font-size: 16px;
+    letter-spacing: -0.04em;
+  }
+}
+
 .realityDiagram.is-inview .flowPulse {
   animation: flowPulse 3s linear infinite;
 }
@@ -937,6 +952,13 @@
 
 .stepSubText.stepTextTall text {
   font-size: 14px;
+}
+
+/* Small phones: keep the sub-labels 11px+ on screen. */
+@media (max-width: 360px) {
+  .stepSubText.stepTextTall text {
+    font-size: 15px;
+  }
 }
 
 .nodeRing {
@@ -1446,7 +1468,15 @@
 }
 
 .scaleNoteCompact {
-  font-size: 12.5px;
+  font-size: 13.5px;
+}
+
+/* Small phones: the compact diagram is drawn at ~0.8x, so labels grow to stay 11px+ on screen. */
+@media (max-width: 360px) {
+  .scaleCompactSub,
+  .scaleNoteCompact {
+    font-size: 14.5px;
+  }
 }
 
 /* Scroll-linked build: bars slide in, then dots and links, following the
