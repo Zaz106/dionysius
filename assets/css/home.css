@@ -647,18 +647,6 @@
   width: 4.25rem;
   height: 3rem;
   margin: -1.5rem 0 0 -2.125rem;
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.heroVideo:hover .heroPlay,
-.heroVideo:focus-visible .heroPlay {
-  transform: scale(1.08);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .heroPlay {
-    transition: none;
-  }
 }
 
 @media (max-width: 1600px) {
@@ -1764,12 +1752,14 @@
   background: linear-gradient(90deg, #f3f1e9 70%, #f8b98c 100%);
 }
 
-/* Slow-drifting orange glows: transform-only, paused off-screen. */
+/* Orange smoke: soft elliptical wisps that drift, turn and swell, some passing under the text.
+   Transform and opacity only, paused off-screen. */
 .contactGlow {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
-  animation: glowDriftA 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+  animation: smokeA 11s ease-in-out infinite alternate;
   animation-play-state: paused;
 }
 
@@ -1778,75 +1768,135 @@
 }
 
 .contactGlowOne {
-  right: -16rem;
-  top: -14rem;
-  width: 46rem;
-  height: 46rem;
-  background: radial-gradient(circle, rgba(255, 93, 0, 0.95) 0%, rgba(255, 93, 0, 0.5) 32%, rgba(255, 93, 0, 0) 68%);
+  right: -14rem;
+  top: -16rem;
+  width: 52rem;
+  height: 40rem;
+  background: radial-gradient(ellipse, rgba(255, 93, 0, 0.95) 0%, rgba(255, 93, 0, 0.5) 34%, rgba(255, 93, 0, 0) 70%);
 }
 
 .contactGlowTwo {
-  right: -10rem;
-  bottom: -22rem;
-  width: 40rem;
-  height: 40rem;
-  background: radial-gradient(circle, rgba(255, 120, 30, 0.85) 0%, rgba(255, 120, 30, 0.4) 34%, rgba(255, 120, 30, 0) 68%);
-  animation-name: glowDriftB;
-  animation-duration: 23s;
+  right: -8rem;
+  bottom: -20rem;
+  width: 44rem;
+  height: 34rem;
+  background: radial-gradient(ellipse, rgba(255, 120, 30, 0.85) 0%, rgba(255, 120, 30, 0.4) 36%, rgba(255, 120, 30, 0) 70%);
+  animation-name: smokeB;
+  animation-duration: 13s;
 }
 
 .contactGlowThree {
-  right: 12rem;
-  top: 30%;
-  width: 26rem;
-  height: 26rem;
-  background: radial-gradient(circle, rgba(255, 160, 80, 0.55) 0%, rgba(255, 160, 80, 0.2) 38%, rgba(255, 160, 80, 0) 68%);
-  animation-name: glowDriftC;
-  animation-duration: 14s;
+  right: 14rem;
+  top: 20%;
+  width: 34rem;
+  height: 22rem;
+  background: radial-gradient(ellipse, rgba(255, 140, 50, 0.6) 0%, rgba(255, 140, 50, 0.22) 40%, rgba(255, 140, 50, 0) 70%);
+  animation-name: smokeC;
+  animation-duration: 9s;
 }
 
-@keyframes glowDriftA {
+.contactGlowFour {
+  right: 30rem;
+  bottom: -12rem;
+  width: 46rem;
+  height: 24rem;
+  background: radial-gradient(ellipse, rgba(255, 110, 20, 0.5) 0%, rgba(255, 110, 20, 0.18) 42%, rgba(255, 110, 20, 0) 70%);
+  animation-name: smokeD;
+  animation-duration: 15s;
+}
+
+.contactGlowFive {
+  right: 44rem;
+  top: -10rem;
+  width: 36rem;
+  height: 20rem;
+  background: radial-gradient(ellipse, rgba(255, 160, 80, 0.45) 0%, rgba(255, 160, 80, 0.15) 42%, rgba(255, 160, 80, 0) 70%);
+  animation-name: smokeE;
+  animation-duration: 12s;
+}
+
+@keyframes smokeA {
   0% {
-    transform: translate(0, 0) scale(1);
+    transform: translate(0, 0) rotate(0deg) scale(1);
   }
 
   50% {
-    transform: translate(-5rem, 4rem) scale(1.12);
+    transform: translate(-9rem, 5rem) rotate(18deg) scale(1.15);
   }
 
   100% {
-    transform: translate(-2rem, 9rem) scale(0.94);
+    transform: translate(-4rem, 11rem) rotate(-10deg) scale(0.92);
   }
 }
 
-@keyframes glowDriftB {
+@keyframes smokeB {
   0% {
-    transform: translate(0, 0) scale(1);
+    transform: translate(0, 0) rotate(0deg) scale(1);
   }
 
   50% {
-    transform: translate(-7rem, -5rem) scale(1.15);
+    transform: translate(-12rem, -6rem) rotate(-22deg) scale(1.2);
   }
 
   100% {
-    transform: translate(-3rem, -10rem) scale(1.02);
+    transform: translate(-5rem, -13rem) rotate(12deg) scale(1.02);
   }
 }
 
-@keyframes glowDriftC {
+@keyframes smokeC {
   0% {
-    transform: translate(0, 0) scale(0.9);
-    opacity: 0.6;
+    transform: translate(0, 0) rotate(-8deg) scale(0.9);
+    opacity: 0.55;
   }
 
   50% {
-    transform: translate(-6rem, -3rem) scale(1.2);
+    transform: translate(-16rem, -4rem) rotate(20deg) scale(1.25);
     opacity: 1;
   }
 
   100% {
-    transform: translate(3rem, 4rem) scale(1);
+    transform: translate(-6rem, 6rem) rotate(-15deg) scale(1);
     opacity: 0.7;
+  }
+}
+
+@keyframes smokeD {
+  0% {
+    transform: translate(0, 0) rotate(6deg) scale(1);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: translate(-22rem, -8rem) rotate(-14deg) scale(1.2);
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translate(-34rem, -3rem) rotate(10deg) scale(1.05);
+    opacity: 0.5;
+  }
+}
+
+@keyframes smokeE {
+  0% {
+    transform: translate(0, 0) rotate(-6deg) scale(0.95);
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: translate(-18rem, 9rem) rotate(16deg) scale(1.2);
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: translate(-28rem, 4rem) rotate(-8deg) scale(1);
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactGlow {
+    animation: none;
   }
 }
 
@@ -1893,6 +1943,14 @@
 
   .contactGlowThree {
     right: -4rem;
+  }
+
+  .contactGlowFour {
+    right: 6rem;
+  }
+
+  .contactGlowFive {
+    right: 14rem;
   }
 }
 
@@ -1949,14 +2007,14 @@
 .siteFooter {
   position: relative;
   overflow: hidden;
-  padding: 9.5rem 0 9rem;
+  padding: 5rem 0 3.5rem;
   background: #040404;
 }
 
 .footerDots {
   position: absolute;
   left: calc(50% + 8.1875rem);
-  top: 5.125rem;
+  top: 1rem;
   width: 57.875rem;
   height: 57.875rem;
   border-radius: 50%;
@@ -2031,7 +2089,7 @@
 .footerLegal {
   display: flex;
   gap: 2.5rem;
-  margin-top: 5.5rem;
+  margin-top: 4rem;
 }
 
 .footerLegal a {
@@ -2039,10 +2097,6 @@
 }
 
 @media (max-width: 1600px) {
-  .siteFooter {
-    padding: 8rem 0;
-  }
-
   .footerInner {
     justify-content: space-between;
     gap: 4rem;
