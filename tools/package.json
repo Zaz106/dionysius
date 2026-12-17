@@ -1,0 +1,21 @@
+{
+  "name": "site-kit-tools",
+  "private": true,
+  "type": "module",
+  "description": "Dev-only tooling: measure design exports, check builds visually. Never loaded by the site.",
+  "scripts": {
+    "setup": "npm install && npx playwright install chromium",
+    "shoot": "node shoot.mjs",
+    "compare": "node compare.mjs",
+    "probe": "node probe.mjs",
+    "ladder": "node ladder.mjs"
+  },
+  "dependencies": {
+    "pixelmatch": "^6.0.0",
+    "playwright": "^1.48.0",
+    "pngjs": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

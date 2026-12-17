@@ -1,0 +1,1619 @@
+/* home.css — Dionysius home page.
+   Brand values (replace these when porting):
+     #040404  page / nav background        #9dade4  hero gradient end (periwinkle)
+     #0c0c0c  hero panel                   #070707  cards and diagram panels
+     #161616  diagram chips                rgba(255,255,255,0.1) hairlines
+     #b6c800  lime — buttons               #b5c900  lime — accent text
+     #ff5d00  orange — accent card         #f56700  orange — decision boundary
+     #f3f1e9  cream — contact band         #151414  ink — text on lime / cream
+     #9a9590  warm grey — card body        #e0dbd0  warm white — pull quote
+     "Fraunces", Georgia, serif — display headings and pull quotes
+     "DM Sans", "Helvetica Neue", Arial, sans-serif — everything else
+   Figma: Mockup · Desktop 1920 (node 939:164). Desktop frame only, so the
+   smaller breakpoints are derived from it rather than from a mobile frame.
+   Breakpoints: 1600 / 1024 / 768 / 480. */
+
+/* ---------- Shared pieces ---------- */
+
+.accentText {
+  color: #b5c900;
+}
+
+.displayTitle {
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+  font-weight: 400;
+  font-size: 5rem;
+  line-height: 5.625rem;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+@media (max-width: 1600px) {
+  .displayTitle {
+    font-size: 4.25rem;
+    line-height: 4.75rem;
+  }
+}
+
+@media (max-width: 1440px) {
+  .displayTitle {
+    font-size: 3.75rem;
+    line-height: 4.25rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .displayTitle {
+    font-size: 3.5rem;
+    line-height: 3.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .displayTitle {
+    font-size: 2.5rem;
+    line-height: 2.875rem;
+  }
+}
+
+.statementText {
+  font-weight: 300;
+  font-size: 3.75rem;
+  line-height: 3.75rem;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+}
+
+.statementMuted {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 1600px) {
+  .statementText {
+    font-size: 3.25rem;
+    line-height: 3.375rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .statementText {
+    font-size: 2.5rem;
+    line-height: 2.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .statementText {
+    font-size: 1.875rem;
+    line-height: 2.125rem;
+  }
+}
+
+.pullQuote {
+  position: relative;
+  padding: 0.25rem 0 0 1.0625rem;
+  min-height: 4.375rem;
+  max-width: 31.375rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.pullQuote::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 4.375rem;
+  background: #eeeeee;
+}
+
+/* Pill button: lime by default, dark on the cream contact band. */
+.pillBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  width: 11.875rem;
+  height: 2.8125rem;
+  border-radius: 6.25rem;
+  background: #b6c800;
+  color: #151414;
+  font-size: 1.125rem;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.pillBtn:hover,
+.pillBtn:focus-visible {
+  background: #ffffff;
+}
+
+.pillBtnArrow {
+  width: 0.5625rem;
+  height: 0.5625rem;
+  flex: none;
+  transition: transform 0.3s ease-in-out;
+}
+
+.pillBtn:hover .pillBtnArrow {
+  transform: translate(2px, -2px);
+}
+
+.pillBtnLarge {
+  width: 15.625rem;
+  height: 3.4375rem;
+  font-size: 1.25rem;
+  gap: 0.5rem;
+}
+
+.pillBtnLarge .pillBtnArrow {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.pillBtnDark {
+  background: #040404;
+  color: #f3f1e9;
+}
+
+.pillBtnDark:hover,
+.pillBtnDark:focus-visible {
+  background: #ff5d00;
+  color: #040404;
+}
+
+/* Underlined text link with an arrow ("Explore ETB", "Learn More"). */
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 6.875rem;
+  padding-bottom: 0.3125rem;
+  border-bottom: 1px solid #ffffff;
+  font-size: 1.125rem;
+  line-height: 1.375rem;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+  white-space: nowrap;
+  transition: color 0.3s ease-in-out, border-color 0.3s ease-in-out;
+}
+
+.textLink:hover,
+.textLink:focus-visible {
+  color: #b6c800;
+  border-color: #b6c800;
+}
+
+.textLinkArrow {
+  width: 0.6875rem;
+  height: 0.6875rem;
+  flex: none;
+}
+
+/* ---------- 01 · Navigation ---------- */
+
+.siteHeader {
+  position: relative;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 6.25rem;
+  padding: 0 1.5625rem 0 4.375rem;
+  background: #040404;
+}
+
+.brandLockup {
+  margin-top: 1.125rem;
+  width: 14.3125rem;
+}
+
+.navPanel {
+  display: flex;
+  align-items: flex-start;
+}
+
+.primaryNav {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+}
+
+.navLink {
+  width: 5rem;
+  font-size: 1.125rem;
+  line-height: 1.25rem;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.3s ease-in-out;
+}
+
+.navLinkWide {
+  width: 5.625rem;
+}
+
+.navLink:hover,
+.navLink:focus-visible {
+  color: #ffffff;
+}
+
+.navDivider {
+  width: 1px;
+  height: 2.1875rem;
+  margin: 2rem 1.75rem 0;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.pillBtnNav {
+  margin-top: 1.6875rem;
+}
+
+.navToggle {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .siteHeader {
+    align-items: center;
+    height: 5rem;
+    padding: 0 1.5rem;
+  }
+
+  .brandLockup {
+    margin-top: 0;
+    width: 12rem;
+  }
+
+  .navToggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.4375rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0 0.5rem;
+  }
+
+  .navToggleBar {
+    display: block;
+    height: 2px;
+    background: #ffffff;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .navToggle[aria-expanded="true"] .navToggleBar:first-of-type {
+    transform: translateY(0.28125rem) rotate(45deg);
+  }
+
+  .navToggle[aria-expanded="true"] .navToggleBar:last-of-type {
+    transform: translateY(-0.28125rem) rotate(-45deg);
+  }
+
+  .navPanel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.5rem 1.5rem 2rem;
+    background: #040404;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, visibility 0.3s ease-in-out;
+  }
+
+  .siteHeader.is-open .navPanel {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .primaryNav {
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0;
+  }
+
+  .navLink,
+  .navLinkWide {
+    width: auto;
+    font-size: 1.375rem;
+    line-height: 1.75rem;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .navDivider {
+    display: none;
+  }
+
+  .pillBtnNav {
+    margin-top: 0;
+  }
+}
+
+/* ---------- 02 · Hero ---------- */
+
+.heroSection {
+  margin-top: -0.625rem;
+  padding: 12.5rem 0 6.3125rem;
+  background: linear-gradient(
+    180deg,
+    #040404 0%,
+    #060606 43%,
+    #0e0e0f 55%,
+    #2a2c35 67%,
+    #454b5f 79%,
+    #5d6583 85%,
+    #7884ad 91%,
+    #9dade4 100%
+  );
+}
+
+.heroInner {
+  width: 96.875rem;
+  margin: 0 auto;
+}
+
+.heroTitle {
+  padding-left: 1.5625rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+  font-weight: 400;
+  font-size: 6rem;
+  line-height: 5.625rem;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.heroTitle .accentText {
+  color: #b6c800;
+}
+
+.heroLeadRow {
+  position: relative;
+  margin-top: 2.0625rem;
+  padding-left: 1.5625rem;
+}
+
+.heroLead {
+  max-width: 55rem;
+  font-size: 1.125rem;
+  line-height: 1.875rem;
+  letter-spacing: -0.05em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.heroLink {
+  position: absolute;
+  right: 0;
+  top: 2.375rem;
+}
+
+.heroPanel {
+  height: 62.5rem;
+  margin-top: 5.0625rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  background: #0c0c0c;
+}
+
+@media (max-width: 1600px) {
+  .heroInner {
+    width: auto;
+    margin: 0 4rem;
+  }
+
+  .heroTitle {
+    padding-left: 0;
+    font-size: 5rem;
+    line-height: 4.875rem;
+  }
+
+  .heroLeadRow {
+    padding-left: 0;
+  }
+
+  .heroPanel {
+    height: auto;
+    aspect-ratio: 1550 / 1000;
+  }
+}
+
+@media (max-width: 1440px) {
+  .heroTitle {
+    font-size: 4.25rem;
+    line-height: 4.25rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .heroSection {
+    margin-top: 0;
+    padding: 7rem 0 4.5rem;
+  }
+
+  .heroInner {
+    margin: 0 2rem;
+  }
+
+  .heroTitle {
+    font-size: 3.75rem;
+    line-height: 3.75rem;
+  }
+
+  .heroLeadRow {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.75rem;
+  }
+
+  .heroLink {
+    position: static;
+  }
+
+  .heroPanel {
+    margin-top: 3.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroSection {
+    padding: 4.5rem 0 3rem;
+  }
+
+  .heroInner {
+    margin: 0 1.25rem;
+  }
+
+  .heroTitle {
+    font-size: 2.75rem;
+    line-height: 2.875rem;
+  }
+
+  .heroTitle br {
+    display: none;
+  }
+
+  .heroLead {
+    font-size: 1rem;
+    line-height: 1.625rem;
+  }
+}
+
+/* ---------- 03 · Operational reality ---------- */
+
+.realitySection {
+  padding: 12.875rem 0 10.4375rem;
+}
+
+.realityInner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 96.875rem;
+  margin-left: calc(50% - 44.1875rem);
+}
+
+.realityContent {
+  width: 44.625rem;
+}
+
+.realityTitle {
+  height: 11.5625rem;
+}
+
+.realityLead {
+  max-width: 40.375rem;
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.4375rem;
+  letter-spacing: -0.05em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.realityQuote {
+  margin-top: 3.5625rem;
+  font-size: 1.3125rem;
+  line-height: 1.9375rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.realityCta {
+  margin-top: 8.25rem;
+}
+
+.realityDiagram {
+  width: 43.75rem;
+  margin-top: -0.375rem;
+}
+
+.realityDiagram svg,
+.decisionDiagram svg,
+.scalesDiagram svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.diagramSources rect {
+  fill: #161616;
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+.diagramSources line {
+  stroke: #ffffff;
+  stroke-width: 1;
+}
+
+.chipText,
+.rowText,
+.coreText,
+.contextText,
+.captionText,
+.stepText text,
+.stepSubText text,
+.scaleText text,
+.scaleSubText text,
+.scaleNote {
+  font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  dominant-baseline: central;
+  text-anchor: middle;
+}
+
+.chipText {
+  font-size: 8px;
+  letter-spacing: -0.05em;
+  fill: rgba(255, 255, 255, 0.6);
+}
+
+.rowText {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  fill: #ffffff;
+}
+
+.coreText {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  fill: #ffffff;
+}
+
+.contextPill {
+  fill: rgba(181, 201, 0, 0.5);
+  stroke: #b5c900;
+}
+
+.contextPillAi {
+  fill: rgba(255, 93, 0, 0.5);
+  stroke: #ff5d00;
+}
+
+.contextText {
+  font-size: 12px;
+  letter-spacing: -0.05em;
+  fill: #ffffff;
+}
+
+.captionText {
+  font-size: 6px;
+  letter-spacing: -0.05em;
+  fill: #ffffff;
+  opacity: 0.75;
+}
+
+.bulletGreen {
+  fill: #b5c900;
+}
+
+.bulletOrange {
+  fill: #ff5d00;
+}
+
+@media (max-width: 1600px) {
+  .realitySection {
+    padding: 8rem 0;
+  }
+
+  .realityInner {
+    width: auto;
+    margin: 0 4rem;
+    gap: 3rem;
+  }
+
+  .realityContent {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  .realityTitle {
+    height: auto;
+  }
+
+  .realityLead {
+    margin-top: 1.25rem;
+  }
+
+  .realityCta {
+    margin-top: 4rem;
+  }
+
+  .realityDiagram {
+    flex: 0 1 45%;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .realitySection {
+    padding: 5rem 0;
+  }
+
+  .realityInner {
+    flex-direction: column;
+    margin: 0 2rem;
+    gap: 3.5rem;
+  }
+
+  .realityContent {
+    flex: none;
+  }
+
+  .realityCta {
+    margin-top: 2.5rem;
+  }
+
+  .realityDiagram {
+    flex: none;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .realitySection {
+    padding: 3.5rem 0;
+  }
+
+  .realityInner {
+    margin: 0 1.25rem;
+  }
+
+  .realityDiagram {
+    overflow-x: auto;
+    padding-bottom: 1rem;
+  }
+
+  .realityDiagram svg {
+    width: 38rem;
+    max-width: none;
+  }
+}
+
+/* ---------- 04 · Decision boundary ---------- */
+
+.decisionSection {
+  padding: 2.8125rem 0 5.75rem;
+}
+
+.decisionStatement {
+  width: 87.5rem;
+  margin-left: calc(50% - 48.875rem);
+}
+
+.decisionDiagram {
+  width: 91.25rem;
+  margin: 7.6875rem auto 0;
+}
+
+.stepText text {
+  font-size: 20px;
+  letter-spacing: -0.05em;
+  fill: #ffffff;
+}
+
+.stepSubText text {
+  font-size: 14px;
+  letter-spacing: -0.05em;
+  fill: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 1600px) {
+  .decisionSection {
+    padding: 4rem 0 6rem;
+  }
+
+  .decisionStatement {
+    width: auto;
+    margin: 0 4rem;
+  }
+
+  .decisionDiagram {
+    width: auto;
+    margin: 6rem 4rem 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .decisionSection {
+    padding: 3rem 0 5rem;
+  }
+
+  .decisionStatement {
+    margin: 0 2rem;
+  }
+
+  .decisionDiagram {
+    margin: 4rem 0 0;
+    padding: 0 2rem 1rem;
+    overflow-x: auto;
+  }
+
+  .decisionDiagram svg {
+    width: 60rem;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .decisionStatement {
+    margin: 0 1.25rem;
+  }
+
+  .decisionDiagram {
+    padding: 0 1.25rem 1rem;
+  }
+
+  .decisionDiagram svg {
+    width: 48rem;
+  }
+}
+
+/* ---------- Split heading (sections 05 and 08) ---------- */
+
+.splitHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 9.375rem;
+  width: 96.875rem;
+}
+
+.splitHeadTitle {
+  flex: none;
+  width: 50rem;
+}
+
+.splitHeadAside {
+  width: 37.5rem;
+  padding-top: 1.1875rem;
+}
+
+.splitHeadLead {
+  font-size: 1.5rem;
+  line-height: 1.9375rem;
+  letter-spacing: -0.05em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.splitHeadLink {
+  margin-top: 1.5625rem;
+}
+
+@media (max-width: 1600px) {
+  .splitHead {
+    width: auto;
+    gap: 4rem;
+  }
+
+  .splitHeadTitle {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  .splitHeadAside {
+    flex: 0 1 30rem;
+    width: auto;
+  }
+}
+
+@media (max-width: 1024px) {
+  .splitHead {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .splitHeadTitle,
+  .splitHeadAside {
+    flex: none;
+  }
+
+  .splitHeadAside {
+    padding-top: 0;
+  }
+
+  .splitHeadLead {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .splitHeadLead {
+    font-size: 1.125rem;
+    line-height: 1.625rem;
+  }
+}
+
+/* ---------- Card rows (sections 05 and 08) ---------- */
+
+.cardRow {
+  display: flex;
+  gap: 0.625rem;
+  width: 98.125rem;
+}
+
+.infoCard {
+  position: relative;
+  flex: none;
+  width: 23.75rem;
+  height: 36.25rem;
+  overflow: hidden;
+  background: #070707;
+}
+
+.infoCardWide {
+  width: 25rem;
+}
+
+.figLabel {
+  position: absolute;
+  left: 1.875rem;
+  top: 1.125rem;
+  font-size: 0.75rem;
+  line-height: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.infoCardWide .figLabel {
+  left: 2.5rem;
+}
+
+.figArt {
+  position: absolute;
+}
+
+.figArtOne {
+  left: 2.3125rem;
+  top: 6.4375rem;
+  width: 17.0625rem;
+}
+
+.figArtTwo {
+  left: 3rem;
+  top: 6.875rem;
+  width: 15.75rem;
+}
+
+.figArtThree {
+  left: 7.5rem;
+  top: 9.625rem;
+  width: 8.75rem;
+}
+
+.figArtFour {
+  left: 4.1875rem;
+  top: 5.9375rem;
+  width: 15rem;
+}
+
+.infoCardText {
+  position: absolute;
+  left: 1.875rem;
+  right: 1.875rem;
+  bottom: 2.4375rem;
+  height: 6.25rem;
+}
+
+.infoCardWide .infoCardText {
+  left: 2.5rem;
+  right: 2.5rem;
+}
+
+.infoCardTitle {
+  font-weight: 300;
+  font-size: 2rem;
+  line-height: 2.5625rem;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.infoCardBody {
+  max-width: 20rem;
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.1rem;
+  letter-spacing: -0.05em;
+  color: #9a9590;
+}
+
+@media (max-width: 1600px) {
+  .cardRow {
+    width: auto;
+  }
+
+  .infoCard,
+  .infoCardWide {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .figArt {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .infoCardWide .figLabel,
+  .infoCardWide .infoCardText {
+    left: 1.875rem;
+    right: 1.875rem;
+  }
+
+  .infoCardTitle {
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .cardRow {
+    flex-wrap: wrap;
+  }
+
+  .infoCard,
+  .infoCardWide {
+    flex: 1 1 calc(50% - 0.3125rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .infoCard,
+  .infoCardWide {
+    flex-basis: 100%;
+    height: 32rem;
+  }
+
+  .infoCardTitle {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 480px) {
+  .infoCard,
+  .infoCardWide {
+    height: 29rem;
+  }
+
+  .figLabel,
+  .infoCardWide .figLabel {
+    left: 1.25rem;
+  }
+
+  .infoCardText,
+  .infoCardWide .infoCardText {
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.5rem;
+    height: auto;
+  }
+}
+
+/* ---------- 05 · Responsible action ---------- */
+
+.responsibleSection {
+  padding: 9.4375rem 0 9.25rem;
+}
+
+.responsibleHead {
+  margin-left: calc(50% - 47.8125rem);
+}
+
+.responsibleCards {
+  margin: 6.3125rem 0 0 calc(50% - 47.5rem);
+}
+
+@media (max-width: 1600px) {
+  .responsibleSection {
+    padding: 7rem 4rem;
+  }
+
+  .responsibleHead,
+  .responsibleCards {
+    margin-left: 0;
+  }
+
+  .responsibleCards {
+    margin-top: 4.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .responsibleSection {
+    padding: 5rem 2rem;
+  }
+
+  .responsibleCards {
+    margin-top: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .responsibleSection {
+    padding: 3.5rem 1.25rem;
+  }
+}
+
+/* ---------- 06 · Physical scales ---------- */
+
+.scalesSection {
+  padding: 9.4375rem 0 10.125rem;
+}
+
+.scalesInner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10.1875rem;
+  width: 98.4375rem;
+  margin-left: calc(50% - 48.4375rem);
+}
+
+.scalesContent {
+  width: 50rem;
+}
+
+.scalesTitle {
+  height: 17.375rem;
+}
+
+.scalesLead {
+  max-width: 43.75rem;
+  margin-top: 1.1875rem;
+  font-size: 1.0625rem;
+  line-height: 1.8125rem;
+  color: #9a9590;
+}
+
+.scalesQuote {
+  margin-top: 1.8125rem;
+  font-size: 1.375rem;
+  line-height: 2rem;
+  color: #e0dbd0;
+}
+
+.scalesCta {
+  margin-top: 4.625rem;
+}
+
+.scalesDiagram {
+  flex: none;
+  width: 38.25rem;
+}
+
+.scaleBars rect {
+  fill: #161616;
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+.scaleText text {
+  font-size: 18px;
+  letter-spacing: -0.05em;
+  text-anchor: start;
+  fill: #ffffff;
+}
+
+.scaleSubText text {
+  font-size: 14px;
+  letter-spacing: -0.05em;
+  text-anchor: end;
+  fill: rgba(255, 255, 255, 0.5);
+}
+
+.scaleNote {
+  font-size: 14px;
+  letter-spacing: -0.05em;
+  fill: rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 1600px) {
+  .scalesSection {
+    padding: 7rem 0;
+  }
+
+  .scalesInner {
+    width: auto;
+    margin: 0 4rem;
+    gap: 3rem;
+  }
+
+  .scalesContent {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  .scalesTitle {
+    height: auto;
+  }
+
+  .scalesLead {
+    margin-top: 1.5rem;
+  }
+
+  .scalesCta {
+    margin-top: 3.5rem;
+  }
+
+  .scalesDiagram {
+    flex: 0 1 40%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .scalesSection {
+    padding: 5rem 0;
+  }
+
+  .scalesInner {
+    flex-direction: column;
+    margin: 0 2rem;
+    gap: 3.5rem;
+  }
+
+  .scalesContent,
+  .scalesDiagram {
+    flex: none;
+  }
+
+  .scalesTitle br {
+    display: none;
+  }
+
+  .scalesCta {
+    margin-top: 2.5rem;
+  }
+
+  .scalesDiagram {
+    width: 100%;
+    max-width: 38.25rem;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .scalesSection {
+    padding: 3.5rem 0;
+  }
+
+  .scalesInner {
+    margin: 0 1.25rem;
+  }
+
+  .scalesQuote {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+}
+
+/* ---------- 07 · Enterprise trust ---------- */
+
+.enterpriseSection {
+  padding: 5.8125rem 0 10.375rem;
+}
+
+.enterpriseImage {
+  width: 104.625rem;
+  margin-left: calc(50% - 53.3125rem);
+}
+
+.enterpriseStatement {
+  width: 87.5rem;
+  margin: 3.375rem 0 0 calc(50% - 50rem);
+}
+
+@media (max-width: 1600px) {
+  .enterpriseSection {
+    padding: 4rem 4rem 7rem;
+  }
+
+  .enterpriseImage {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .enterpriseStatement {
+    width: auto;
+    margin: 3rem 0 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .enterpriseSection {
+    padding: 3rem 2rem 5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .enterpriseSection {
+    padding: 2rem 1.25rem 3.5rem;
+  }
+
+  .enterpriseImage {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+}
+
+/* ---------- 08 · Where ETB is useful ---------- */
+
+.useCasesSection {
+  padding: 7.8125rem 0 17.0625rem;
+}
+
+.useCasesHead {
+  margin-left: calc(50% - 48.4375rem);
+}
+
+.useCaseCards {
+  margin: 5rem 0 0 calc(50% - 48.125rem);
+}
+
+.useCaseIcon {
+  position: absolute;
+  left: 1.875rem;
+  top: 2rem;
+  width: 3.75rem;
+}
+
+.infoCardWide .useCaseIcon {
+  left: 2.5rem;
+}
+
+.useCaseCardRaised .infoCardText {
+  bottom: 2.625rem;
+}
+
+.useCaseCardAccent {
+  background: #ff5d00;
+}
+
+.useCaseCardAccent .infoCardTitle {
+  color: #151414;
+}
+
+.useCaseCardAccent .infoCardBody {
+  color: rgba(0, 0, 0, 0.85);
+}
+
+@media (max-width: 1600px) {
+  .useCasesSection {
+    padding: 7rem 4rem 9rem;
+  }
+
+  .useCasesHead,
+  .useCaseCards {
+    margin-left: 0;
+  }
+
+  .useCaseCards {
+    margin-top: 4.5rem;
+  }
+
+  .infoCardWide .useCaseIcon {
+    left: 1.875rem;
+  }
+
+  .useCaseCardRaised .infoCardText {
+    bottom: 2.4375rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .useCasesSection {
+    padding: 5rem 2rem 6rem;
+  }
+
+  .useCaseCards {
+    margin-top: 3rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .useCaseCard {
+    height: 24rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .useCaseCard {
+    height: 20rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .useCasesSection {
+    padding: 3.5rem 1.25rem 4.5rem;
+  }
+
+  .useCaseIcon,
+  .infoCardWide .useCaseIcon {
+    left: 1.25rem;
+    top: 1.5rem;
+  }
+}
+
+/* ---------- 09 · Contact ---------- */
+
+.contactSection {
+  padding: 6.125rem 0;
+  background: linear-gradient(90deg, #f3f1e9 74.2%, #ff5d00 100%);
+}
+
+.contactInner {
+  width: 73.1875rem;
+  margin-left: 10.9375rem;
+}
+
+.contactStatement {
+  font-size: 3.75rem;
+  line-height: 3.75rem;
+  letter-spacing: -0.06em;
+  color: #151414;
+}
+
+.contactMuted {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.contactInner .pillBtn {
+  margin-top: 3.0625rem;
+}
+
+@media (max-width: 1600px) {
+  .contactInner {
+    width: auto;
+    max-width: 73.1875rem;
+    margin: 0 4rem;
+  }
+
+  .contactStatement {
+    font-size: 3.25rem;
+    line-height: 3.375rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .contactSection {
+    padding: 5rem 0;
+    background: linear-gradient(90deg, #f3f1e9 60%, #ff5d00 100%);
+  }
+
+  .contactInner {
+    margin: 0 2rem;
+  }
+
+  .contactStatement {
+    font-size: 2.5rem;
+    line-height: 2.75rem;
+  }
+
+  .contactInner .pillBtn {
+    margin-top: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contactSection {
+    padding: 3.5rem 0;
+    background: linear-gradient(160deg, #f3f1e9 55%, #ff5d00 100%);
+  }
+
+  .contactInner {
+    margin: 0 1.25rem;
+  }
+
+  .contactStatement {
+    font-size: 1.875rem;
+    line-height: 2.125rem;
+  }
+}
+
+/* ---------- 10 · Footer ---------- */
+
+.siteFooter {
+  position: relative;
+  overflow: hidden;
+  height: 45.125rem;
+  background: #040404;
+}
+
+.footerDots {
+  position: absolute;
+  left: calc(50% + 8.1875rem);
+  top: 5.125rem;
+  width: 57.875rem;
+  height: 57.875rem;
+  border-radius: 50%;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.2) 1.5px, transparent 1.6px);
+  background-size: 1.5rem 1.5rem;
+  -webkit-mask-image: radial-gradient(circle, #000000 55%, transparent 71%);
+  mask-image: radial-gradient(circle, #000000 55%, transparent 71%);
+  pointer-events: none;
+}
+
+.footerInner {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  padding: 9.5rem 0 0 16.875rem;
+}
+
+.footerMark {
+  flex: none;
+  width: 3.75rem;
+}
+
+.footerBody {
+  margin: 0.8125rem 0 0 14rem;
+}
+
+.footerColumns {
+  display: flex;
+  gap: 3.125rem;
+  height: 23rem;
+}
+
+.footerColumn {
+  width: 10.625rem;
+}
+
+.footerHeading {
+  font-size: 1.25rem;
+  line-height: 1.625rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.footerList {
+  font-size: 1.25rem;
+  line-height: 1.625rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-top: 1.75rem;
+}
+
+.footerListLow {
+  margin-top: 2.0625rem;
+}
+
+.footerList a,
+.footerLegal a {
+  font-size: 1.25rem;
+  line-height: 1.625rem;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+  transition: color 0.3s ease-in-out;
+}
+
+.footerList a:hover,
+.footerList a:focus-visible,
+.footerLegal a:hover,
+.footerLegal a:focus-visible {
+  color: #ffffff;
+}
+
+.footerLegal {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 6.25rem;
+}
+
+.footerLegal a {
+  font-weight: 500;
+}
+
+@media (max-width: 1600px) {
+  .footerInner {
+    padding: 8rem 4rem 0;
+    justify-content: space-between;
+  }
+
+  .footerBody {
+    margin: 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .siteFooter {
+    height: auto;
+    padding-bottom: 4rem;
+  }
+
+  .footerDots {
+    left: 40%;
+    top: 3rem;
+  }
+
+  .footerInner {
+    flex-direction: column;
+    gap: 3rem;
+    padding: 5rem 2rem 0;
+  }
+
+  .footerBody {
+    width: 100%;
+  }
+
+  .footerColumns {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+    height: auto;
+  }
+
+  .footerColumn {
+    width: auto;
+  }
+
+  .footerList a,
+  .footerLegal a {
+    font-size: 1.0625rem;
+  }
+
+  .footerLegal {
+    margin-top: 4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .footerColumns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .footerInner {
+    padding: 3.5rem 1.25rem 0;
+  }
+
+  .footerColumns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footerList a,
+  .footerLegal a {
+    font-size: 1.0625rem;
+  }
+
+  .footerLegal {
+    flex-wrap: wrap;
+    gap: 1rem 1.75rem;
+  }
+}
